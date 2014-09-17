@@ -19,7 +19,7 @@ dependencies{
 
 ## Configuring The Library
 
-In your ```Application``` class, add this line:
+In your ```Application``` class's ```onCreate()``` method, add this line:
 
 ```java
   // Initialize ONLY with application context as this is a strong reference!
@@ -27,3 +27,11 @@ In your ```Application``` class, add this line:
   FlowManager.initialize(context, myDBConfiguration);
 
 ```
+
+In your ```Application``` class's ```onTerminate()``` method, add this line:
+```java
+  FlowManager.destroy();
+
+```
+
+After configuration, we move our attention to [Building your database structure](https://github.com/agrosner/DBFlow/wiki/structure)
