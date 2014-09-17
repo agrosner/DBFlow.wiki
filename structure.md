@@ -6,9 +6,10 @@ By default any class that implements the interface ```Model``` will be accounted
 ### Sample Model
 
 A few items to note:
-1. Subclassing works as expected. As in it will gather all of the subclass fields and count those as rows in the current class's database. 
-2. Column names are defaulted to the field name, so if your fields change, specify a column name!
-3. If you wish to have a base class "ignored" by the model class searcher, then use the ```@Ignore``` annotation.
+  1. All ```Model```s MUST HAVE A DEFAULT CONSTRUCTOR. We will load the data into the ```Model``` and use the default constructor.
+  2. Subclassing works as expected. As in it will gather all of the subclass fields and count those as rows in the current class's database. 
+  3. Column names are defaulted to the field name, so if your fields change, specify a column name!
+  4. If you wish to have a base class "ignored" by the model class searcher, then use the ```@Ignore``` annotation.
 
 ```java
 
