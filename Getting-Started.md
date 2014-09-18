@@ -40,4 +40,4 @@ In your ```Application``` class's ```onTerminate()``` method, add this line:
 
 ```
 
-After configuration, we move our attention to [Building your database structure](https://github.com/agrosner/DBFlow/wiki/structure)
+After configuration, we move our attention to [Building your database structure](https://github.com/agrosner/DBFlow/wiki/Building-your-database-structure)
