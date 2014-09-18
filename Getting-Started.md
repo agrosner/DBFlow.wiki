@@ -24,13 +24,15 @@ In your ```Application``` class's ```onCreate()``` method, add this line:
 ```java
   // Initialize ONLY with application context as this is a strong reference!
   // Define the DB configuration here. 
-  FlowManager.initialize(context, myDBConfiguration);
+  FlowManager.getInstance().initialize(context, myDBConfiguration);
+  mFlowManager.initialize(context, myDBConfiguration);
 
 ```
 
 In your ```Application``` class's ```onTerminate()``` method, add this line:
 ```java
-  FlowManager.destroy();
+  mFlowManager.destroy();
+  FlowManager.getInstance().destroy();
 
 ```
 
