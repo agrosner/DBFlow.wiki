@@ -27,6 +27,14 @@ public class TestModel extends BaseModel {
 
 ```
 
+### Model Views
+
+### ModelView
+
+```ModelView``` are database view classes that operate similar to ```Model``` classes except they correspond to an Sqlite ```VIEW```. The fields must be identical to the fields in the model class depending on the ```WHERE``` clause.
+
+These operate almost the same as models, except you cannot **INSERT**, **UPDATE**, or **DELETE**. They are read-only in SQLite.
+
 ## Relational DB
 
 ### One-to-Many
