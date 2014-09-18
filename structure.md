@@ -104,3 +104,5 @@ public class TestModel extends BaseModel {
 }
 
 ```
+
+Now that you understand how the structure of the database is created, we explain how to do much more complicated operations in [Building your database structure](https://github.com/agrosner/DBFlow/wiki/structure).
