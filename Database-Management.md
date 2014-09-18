@@ -39,12 +39,34 @@ To make SQL **WHERE** statements build-able and reusable, ```WhereQueryBuilder``
 
   WhereQueryBuilder<TestModel> query = new WhereQueryBuilder<TestModel>(TestModel.class).param(columnName, ">", value);
 
-  DatabaseManager.getInstance().fetchFromTableWithWhere(TestModel.class, new ResultReceiver<TestModel.class>() {
+  DatabaseManager.getInstance().fetchFromTableWithWhere(TestModel.class, query, new ResultReceiver<TestModel.class>() {
      @Override
     public void onResultReceived(List<TestModel> testModels) {
         // on the UI thread, do something here
     }
-  }, query);
+  });
 
   
 ```
+
+### Batch Saving + Updating Models
+
+For large saving operations that span hundreds of Models, the preferred method is to save on the ``DBBatchSaveQueue``. This will run a batch ``DBTransaction`` once the queue is full (default is 50 models and can be changed) on all of the Models at one time. If you are saving smaller amounts of items, or need them to save right away, the best option is to use regular save operations. 
+
+#### Example
+
+```java
+ 
+  DatabaseManager.getInstance().saveOnSaveQueue(models);
+
+  // or directly to the queue
+  DatabaseManager.getInstance().save(DBTransactionInfo.create(), models, resultReceiver);
+
+  // Updating only updates on the ``DBTransactionQueue``
+  DatabaseManager.getInstance().update(DBTransactionInfo.create(), models, resultReceiver);
+
+``` 
+
+### Deletion
+
+Deletes batch models with the ```WhereQueryBuilder``` or a list of models. 
