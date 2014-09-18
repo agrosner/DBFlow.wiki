@@ -27,3 +27,80 @@ public class TestModel extends BaseModel {
 
 ```
 
+## Relational DB
+
+### One-to-Many
+
+In order to support **one-to-many**, create a method to retrieve the list of ```Model``` objects from the DB.
+
+Following from our previous sample, here is our new class:
+
+```java
+
+public class TestManyModel extends BaseModel {
+
+    // All tables must have a least one primary key
+    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
+    private String name;
+
+    // This is the key from the other table we will use
+    @Column
+    private String testModelName;
+
+}
+
+``` 
+
+The preferred method of retrieval is through **lazy-instantiation**. Adding this to the original class: 
+
+```java
+
+public class TestModel extends BaseModel {
+
+    // All tables must have a least one primary key
+    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
+    private String name;
+
+    // By default the column name is the field name
+    @Column
+    private int randomNumber;
+
+    private List<TestListModel> testListModels;
+
+    public List<TestListModel> getTestListModels() {
+       if(testListModels == null) {
+         testListModels = DatabaseManager.getInstance().
+       }
+       return testListModels;
+    }
+}
+
+```
+
+## One To One
+
+Use the ```ColumnType.FOREIGN_KEY``` to enable **one-to-one** relationships. By default the ```DefaultForeignKeyConverter``` will store the primary key of the ```Model``` as a comma separated list. If this is not what you want to do, you can create your own ```ForeignKeyConverter```:
+
+```java
+
+  mFlowManager.getStructure().putForeignKeyConverterForClass(MyForeignKeyConverter.class);
+
+```
+
+In the original example, this field will load the foreign field up automatically when this model is loaded from the DB.
+
+```java
+
+public class TestModel extends BaseModel {
+
+    // All tables must have a least one primary key
+    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
+    private String name;
+
+    // By default the column name is the field name
+    @Column(@ColumnType(ColumnType.FOREIGN_KEY))
+    private TestListModel testListModel;
+
+}
+
+```
