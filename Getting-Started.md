@@ -25,13 +25,17 @@ In your ```Application``` class's ```onCreate()``` method, add this line:
   // Initialize ONLY with application context as this is a strong reference!
   // Define the DB configuration here. 
   FlowManager.getInstance().initialize(context, myDBConfiguration);
+
+  // if you're using multiple flow managers, you will need to initialize them here too
   mFlowManager.initialize(context, myDBConfiguration);
 
 ```
 
 In your ```Application``` class's ```onTerminate()``` method, add this line:
 ```java
+  // destroy references to a local flow manager
   mFlowManager.destroy();
+
   FlowManager.getInstance().destroy();
 
 ```
