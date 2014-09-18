@@ -70,3 +70,6 @@ For large saving operations that span hundreds of Models, the preferred method i
 ### Deletion
 
 Deletes batch models with the ```WhereQueryBuilder``` or a list of models. 
+
+
+Next is ```TypeConverter``` in [Type Conversion](https://github.com/agrosner/DBFlow/wiki/typeconverters)
