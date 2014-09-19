@@ -4,7 +4,7 @@
 
 ### Retrieving Models from the database
 
-There are two concepts to learn about retrieval: **fetching** vs. **selecting**. _Fetching_ performs the _select_ on the ``DBTransactionQueue``, and when it completes the ```ResultReceiver`` will be called on the UI thread. A _select_ will be done on the current thread. While this is OK for simple database interactions, it's much better to perform these operations on the ``DBTransactionQueue`` so that other operations do not cause a "lock" of the main thread. 
+There are two concepts to learn about retrieval: **fetching** vs. **selecting**. _Fetching_ performs the _select_ on the ``DBTransactionQueue``, and when it completes the ```ResultReceiver``` will be called on the UI thread. A _select_ will be done on the current thread. While this is OK for simple database interactions, it's much better to perform these operations on the ``DBTransactionQueue`` so that other operations do not cause a "lock" of the main thread. 
 
 ```java
  
