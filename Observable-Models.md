@@ -52,5 +52,4 @@ FlowManager.getInstance().getStructure().addModelObserverForClass(myModelObserve
 
 FlowManager.getInstance().getStructure().removeModelObserverForClass(myModelObserver);
 
-
 ```
