@@ -10,7 +10,7 @@ Say we have the original example class:
 
 public class TestModel extends BaseModel {
 
-    @Column(value = @ColumnType(ColumnType.PRIMARY_KEY))
+    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
     private String name;
 
     @Column
