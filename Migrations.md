@@ -21,7 +21,10 @@ public class TestModel extends BaseModel {
 
 Now we want to **add** a column to this table. We have two ways:
 
-1. Put the SQL statement "ALTER TABLE TestModel ADD COLUMN timestamp INTEGER;" or any other column we add, we need duplicate lines OR (with potential less writing)
+1. Put the SQL statement 
+```ALTER TABLE TestModel ADD COLUMN timestamp INTEGER;```
+ or any other column we add, we need duplicate lines OR (with potential less writing)
+
 2. Through a ```Migration```:
 
 ```java
