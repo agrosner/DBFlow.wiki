@@ -34,3 +34,18 @@ public class TestModelObserver implements ModelObserver<TestNotifiableModel> {
 }
 
 ```
+
+
+To listen for event changes call:
+
+TestNotifiableModel testModel = new TestNotifiableModel();
+testModel.setName("myName");
+
+// will notify our observer automatically, no configuration needed!
+testModel.save();
+
+if you wish to add/remove them dynamically add the ```@Ignore``` annotation and then:
+
+FlowManager.getInstance().getStructure().addModelObserverForClass(myModelObserver);
+
+FlowManager.getInstance().getStructure().removeModelObserverForClass(myModelObserver);
