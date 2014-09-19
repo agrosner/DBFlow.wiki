@@ -4,3 +4,42 @@ Whenever you modify the DB schema you need to increment the DB version through t
 
 Here is an example of adding a column to the DB: 
 
+Say we have the original example class:
+
+```java
+
+public class TestModel extends BaseModel {
+
+    @Column(value = @ColumnType(ColumnType.PRIMARY_KEY))
+    private String name;
+
+    @Column
+    private int randomNumber;
+}
+
+```
+
+Now we want to **add** a column to this table. We have two ways:
+
+1. Put the SQL statement "ALTER TABLE TestModel ADD COLUMN timestamp INTEGER;" or any other column we add, we need duplicate lines OR (with potential less writing)
+2. Through a ```Migration```:
+
+```java
+
+        FlowManager flowManager = FlowManager.getInstance();
+
+        // Simple ALTER TABLE migration wraps the statements into a nice builder notation
+        AlterTableMigration<TestModel> alterTableMigration =
+                new AlterTableMigration<TestModel>(flowManager, TestModel.class, 2)
+                .addColumn(Long.class, "timestamp");
+
+        // Add migration to the configuration
+        DBConfiguration configuration = new DBConfiguration.Builder()
+                .databaseName("test")
+                .databaseVersion(2)
+                .addMigrations(alterTableMigration)
+                .create();
+
+        flowManager.initialize(this, configuration);
+
+```
