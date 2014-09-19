@@ -1,6 +1,6 @@
 ## Creating your Database model
 
-By default any class that implements the interface ```Model``` will be accounted for in the DB. Note that any model creation that occurs after the DB has been initialized has to go into [migrations](https://github.com/agrosner/DBFlow/wiki/migrations). There is the ```BaseModel``` class that you can extend if you prefer not to have to implement ```Model``` methods every time.
+By default any class that implements the interface ```Model``` will be accounted for in the DB. Note that any model creation that occurs after the DB has been initialized has to go into [migrations](https://github.com/agrosner/DBFlow/wiki/Migrations). There is the ```BaseModel``` class that you can extend if you prefer not to have to implement ```Model``` methods every time.
 
 
 ### Sample Model
