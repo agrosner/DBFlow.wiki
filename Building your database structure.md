@@ -31,7 +31,7 @@ public class TestModel extends BaseModel {
 
 ```ModelView``` are database view classes that operate similar to ```Model``` classes except they correspond to an Sqlite ```VIEW```. The fields must be identical to the fields in the model class depending on the ```WHERE``` clause.
 
-These operate almost the same as models, except you cannot **INSERT**, **UPDATE**, or **DELETE**. They are read-only in SQLite. ```BaseModelView``` implements ```Model``` so that it can be used in other instances on equal footing. However some methods are disabled and throw exceptions such as ```save()```, ```delete()```, and ``update()```, since they are not allowed on Views. 
+These operate almost the same as models, except you cannot **INSERT**, **UPDATE**, or **DELETE**. They are read-only in SQLite. ```BaseModelView``` implements ```Model``` so that it can be used in other instances on equal footing. However some methods are disabled and throw exceptions such as ```save()```, ```delete()```, and ```update()```, since they are not allowed on Views. 
 
 ## Relational DB
 
@@ -71,13 +71,13 @@ public class TestModel extends BaseModel {
     @Column
     private int randomNumber;
 
-    private List<TestListModel> testListModels;
+    private List<TestManyModel> testManyModels;
 
-    public List<TestListModel> getTestListModels() {
-       if(testListModels == null) {
-         testListModels = DatabaseManager.getInstance().
+    public List<TestManyModel> getTestManyModels() {
+       if(testManyModels == null) {
+         testManyModels = TransactionManager.getInstance().selectAllFromTableWithWhere(new WhereQueryBuilder<TestManyModels>(TestManyModels.class).param("testModelName", name));
        }
-       return testListModels;
+       return testManyModels;
     }
 }
 
