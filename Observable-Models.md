@@ -46,7 +46,11 @@ testModel.setName("myName");
 // will notify our observer automatically, no configuration needed!
 testModel.save();
 
+```
+
 if you wish to add/remove them dynamically add the ```@Ignore``` annotation and then:
+
+```java
 
 FlowManager.getInstance().getStructure().addModelObserverForClass(myModelObserver);
 
