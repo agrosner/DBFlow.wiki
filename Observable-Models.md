@@ -38,6 +38,8 @@ public class TestModelObserver implements ModelObserver<TestNotifiableModel> {
 
 To listen for event changes call:
 
+```java
+
 TestNotifiableModel testModel = new TestNotifiableModel();
 testModel.setName("myName");
 
@@ -49,3 +51,6 @@ if you wish to add/remove them dynamically add the ```@Ignore``` annotation and 
 FlowManager.getInstance().getStructure().addModelObserverForClass(myModelObserver);
 
 FlowManager.getInstance().getStructure().removeModelObserverForClass(myModelObserver);
+
+
+```
