@@ -2,6 +2,19 @@
 
 Whenever you modify the DB schema you need to increment the DB version through the ``DBConfiguration``. Also you need to add a ```Migration``` to the configuration or define the migration via ```/assets/migrations/{versionName.sql}```. 
 
+The base class, ```BaseMigration``` provides a very simple class to execute your migration:
+
+```java
+
+Migration migration = new BaseMigration(correspondingDBVersion) {
+  @Override
+  public void migrate(SQLiteDatabase database) {
+    // execute a migration here!
+  }
+};
+
+```
+
 Here is an example of adding a column to the DB: 
 
 Say we have the original example class:
