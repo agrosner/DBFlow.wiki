@@ -1,0 +1,40 @@
+In SQL with Android, writing SQL can be _fun_, however we provide query wrapping to make it very, very easy.
+
+### Example
+
+Writing the SQL statement is easy enough:
+
+```sql
+
+SELECT * FROM DeviceTable where name = 'Samsung-Galaxy-S5' AND carrier = 'T-MOBILE'; 
+
+```
+
+What if we want a different name and carrier? And then we need to retrieve the list of data for our usage.
+
+```java
+
+String[] args = new String[2];
+args[0] = "Samsung-Galaxy-S5";
+args[1] = "T-MOBILE";
+Cursor cursor = db.rawQuery("SELECT * FROM DeviceTable where name = ? AND carrier = ?", args);
+final List<DeviceObject> entities = new ArrayList<DeviceObject>();
+
+if (cursor.moveToFirst()) {
+  do {
+    // get each column and then set it on each 
+    entities.add(deviceObject);
+  }
+  while (cursor.moveToNext());
+}
+
+```
+
+This is good for simple queries, but why do we have to keep writing these statements, and what happens when we add or remove columns? We want this code to be maintainable, and not to mention if there are SQL errors from these strings.
+
+### Code Wrapped Example
+
+```java
+List<DeviceObject> devices = new Select().from(DeviceObject.class).where().param("name", "Samsung-Galaxy-S5").param("carrier", "T-MOBILE").queryList();
+
+```
