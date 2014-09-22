@@ -38,3 +38,5 @@ This is good for simple queries, but why do we have to keep writing these statem
 List<DeviceObject> devices = new Select().from(DeviceObject.class).where(WhereParam.column("name").is("Samsung-Galaxy-S5")).and(WhereParam.column("carrier").is("T-MOBILE")).queryList();
 
 ```
+
+This is one way to query data from the DB. In the next section, [Database Management](https://github.com/agrosner/DBFlow/wiki/Database-Management), we describe the _preferred_ way to retrieve lists of data from the DB.
