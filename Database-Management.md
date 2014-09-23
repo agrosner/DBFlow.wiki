@@ -87,5 +87,11 @@ For large saving operations that span hundreds of Models, the preferred method i
 
 Deletes batch models with the ```WhereQueryBuilder``` or a list of models. 
 
+### Custom Transactions
+
+There are a few ways to perform custom transactions. 
+1. Extending ```BaseTransaction``` will require you to run something in ```onExecute()```. 
+2. ```BaseResultTransaction``` adds a simple ```ResultReceiver``` that gets invoked when completed with the ```TransactionResult```. 
+3. ```ProcessModelTransaction``` takes in a model and enables you to define how to process each individual model in the ```DBTransactionQueue```.
 
 Next is ```TypeConverter``` in [Type Conversion](https://github.com/agrosner/DBFlow/wiki/Type-Conversion)
