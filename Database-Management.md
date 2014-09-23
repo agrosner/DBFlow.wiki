@@ -39,7 +39,7 @@ To make SQL **WHERE** statements build-able and reusable, ```WhereQueryBuilder``
 
   WhereQueryBuilder<TestModel> whereQuery = new WhereQueryBuilder<TestModel>(TestModel.class).param(columnName, ">", value);
 
-  DatabaseManager.getInstance().fetchFromTableWithWhere(whereQuery, new ResultReceiver<TestModel.class>() {
+  TransactionManager.getInstance().fetchFromTable(whereQuery, new ResultReceiver<TestModel.class>() {
      @Override
     public void onResultReceived(List<TestModel> testModels) {
         // on the UI thread, do something here
@@ -57,13 +57,13 @@ For large saving operations that span hundreds of Models, the preferred method i
 
 ```java
  
-  DatabaseManager.getInstance().saveOnSaveQueue(models);
+  TransactionManager.getInstance().saveOnSaveQueue(models);
 
   // or directly to the queue
-  DatabaseManager.getInstance().save(DBTransactionInfo.createSave(), models, resultReceiver);
+  TransactionManager.getInstance().save(DBTransactionInfo.createSave(), models, resultReceiver);
 
   // Updating only updates on the ``DBTransactionQueue``
-  DatabaseManager.getInstance().update(DBTransactionInfo.createSave(), models, resultReceiver);
+  TransactionManager.getInstance().update(DBTransactionInfo.createSave(), models, resultReceiver);
 
 ``` 
 
