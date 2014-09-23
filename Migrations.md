@@ -15,6 +15,8 @@ Migration migration = new BaseMigration(correspondingDBVersion) {
 
 ```
 
+## Adding Columns
+
 Here is an example of adding a column to the DB: 
 
 Say we have the original example class:
@@ -56,5 +58,18 @@ Now we want to **add** a column to this table. We have two ways:
                 .create();
 
         flowManager.initialize(this, configuration);
+
+```
+
+## Updating Columns
+
+```java
+
+// UPDATE TestModel SET deviceType = "phablet" WHERE screenSize > 5.7 AND screenSize < 7;
+UpdateTableMigration<TestModel> updateTableMigration =
+                new UpdateTableMigration<TestModel>(flowManager, TestModel.class, 2)
+                .set("deviceType", "phablet").where(WhereParam.column("screenSize").greaterThan(5.7))
+                .where(WhereParam.column("screenSize").lessThan(7));
+
 
 ```
