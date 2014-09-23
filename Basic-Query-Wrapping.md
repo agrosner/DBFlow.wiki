@@ -35,7 +35,26 @@ This is good for simple queries, but why do we have to keep writing these statem
 ### Code Wrapped Example
 
 ```java
-List<DeviceObject> devices = new Select().from(DeviceObject.class).where(WhereParam.column("name").is("Samsung-Galaxy-S5")).and(WhereParam.column("carrier").is("T-MOBILE")).queryList();
+Where<DeviceObject> deviceWhere = new Select().from(DeviceObject.class)
+                             .where(WhereParam.column("name").is("Samsung-Galaxy S5"))
+                             .and(WhereParam.column("carrier").is("T-MOBILE"));
+
+// perform this on current thread (not recommended)
+List<DeviceObject> devices = deviceWhere.queryList();
+
+```
+
+The **recommended** way is to do any kind of large query in the BG:
+
+```java
+
+// To do it in the background (to not block UI thread)
+deviceWhere.transactList(new ResultReceiver<List<DeviceObject>>(){
+                             @Override
+                             public void onResultReceived(List<DeviceObject> devices){
+                               // called on the UI thread, do something with the results
+                             }
+                         });
 
 ```
 
