@@ -35,8 +35,7 @@ public class TestModel extends BaseModel {
 Now we want to **add** a column to this table. We have two ways:
 
 1. Put the SQL statement 
-```ALTER TABLE TestModel ADD COLUMN timestamp INTEGER;```
- or any other column we add, we need duplicate lines OR (with potential less writing)
+```ALTER TABLE TestModel ADD COLUMN timestamp INTEGER;``` in a {dbVersion.sql} file in the assets directory. If we need to add any other column, we have to add more lines. 
 
 2. Through a ```Migration```:
 
