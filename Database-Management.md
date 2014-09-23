@@ -21,6 +21,20 @@ There are two concepts to learn about retrieval: **fetching** vs. **selecting**.
 
 ```
 
+### Get a model by Id
+
+The ```TransactionManager``` will do a lookup for the ```Model``` primary where query and let you look it up by passing in the ids of the object. They must be in the order of declaration:
+
+```java
+
+// retrieve immediatelty
+TestModel testModel = TransactionManager.getInstance().selectModelById(TestModel.class, "name"); 
+
+// Fetching so we do not block UI
+TransactionManager.getInstance().fetchModelById(TestModel.class, resultReceiver, "name");
+
+```
+
 #### WhereQueryBuilder
 
 To make SQL **WHERE** statements build-able and reusable, ```WhereQueryBuilder``` was born. It only contains the part of the SQL where **WHERE** begins. 
