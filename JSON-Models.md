@@ -11,7 +11,7 @@ Please note that they come with these restrictions:
 
 ```java
 
-JSONModel<TestObject> jsonModel = new JSONModel(json, TestObject.class);
+JSONModel<TestObject> jsonModel = new JSONModel<TestObject>(json, TestObject.class);
 
 // constructs an insert or update query based on the JSON contents
 jsonModel.save(false);
