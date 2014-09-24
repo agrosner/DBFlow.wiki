@@ -40,4 +40,10 @@ In your ```Application``` class's ```onTerminate()``` method, add this line:
 
 ```
 
+## Prepopulated Databases
+
+To use prepopulated DBs, it is _very_ simple. Just put your database in the ```/assets/{databasename}.db``` location and Flow will handle the _smooth_ transition. The DB name **needs** to be the same name as what your ```DBConfiguration``` databaseName for the ```FlowManager``` is named.
+
+Please note that this will cause duplication of the database as it will be packaged in the assets directory along with the copy in ```/data/data/yourpackage/databases```. 
+
 After configuration, we move our attention to [Building your database structure](https://github.com/agrosner/DBFlow/wiki/Building-your-database-structure)
