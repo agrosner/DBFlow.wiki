@@ -34,10 +34,20 @@ This is good for simple queries, but why do we have to keep writing these statem
 
 ### Code Wrapped Example
 
+We introduce something known as the ```Condition```. Conditions are simply pieced together as:
+
+  columnName {operator} value
+
+The **columnName** matches the table's column name. The operator can be any Sqlite comparison such as "=", "<", ">", etc. The value is the ```Model``` value, and the ```WhereQueryBuilder``` converts the value into its proper database value for comparison! 
+
 ```java
+Location location = new Location("");
+location.setLatitude(40.7127);
+location.setLongitude(74.0059);
 Where<DeviceObject> deviceWhere = new Select().from(DeviceObject.class)
-                             .where(WhereParam.column("name").is("Samsung-Galaxy S5"))
-                             .and(WhereParam.column("carrier").is("T-MOBILE"));
+                             .where(Condition.column("name").is("Samsung-Galaxy S5"))
+                             .and(Condition.column("carrier").is("T-MOBILE"))
+                             .and(Condition.column("location").is(location);
 
 // perform this on current thread (not recommended)
 List<DeviceObject> devices = deviceWhere.queryList();
