@@ -75,7 +75,8 @@ public class TestModel extends BaseModel {
 
     public List<TestManyModel> getTestManyModels() {
        if(testManyModels == null) {
-         testManyModels = TransactionManager.getInstance().selectAllFromTableWithWhere(new WhereQueryBuilder<TestManyModels>(TestManyModels.class).param("testModelName", name));
+         testManyModels = TransactionManager.getInstance().selectAllFromTable(TestManyModels.class, 
+                          Condition.column("testModelName").is(name));
        }
        return testManyModels;
     }
