@@ -43,9 +43,10 @@ To make SQL **WHERE** statements build-able and reusable, ```ConditionQueryBuild
   // Allows for the column name, the value of the column, also for a custom operator
   // To get the query, call ```getQuery()```
   ConditionQueryBuilder<TestModel> conditionQuery = new ConditionQueryBuilder<TestModel>(TestModel.class);
-  conditionQuery.condition(columnName, value);
-  conditionQuery.condition(columnName, ">", value);
-  conditionQuery.condition(Condition.column(columnName).is(value));
+  conditionQuery.putCondition(columnName, value);
+  conditionQuery.putCondition(columnName, ">", value);
+  conditionQuery.putConditions(Condition.column(columnName).is(value), 
+                               Condition.column(someOtherName).lessThan(5)); //etc...
   
 ```
 
