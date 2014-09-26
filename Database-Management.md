@@ -17,7 +17,7 @@ There are two concepts to learn about retrieval: **fetching** vs. **selecting**.
     public void onResultReceived(List<TestModel> testModels) {
         // on the UI thread, do something here
     }
-  });
+  }, condition1, condition2,..);
 
 ```
 
@@ -35,17 +35,17 @@ TransactionManager.getInstance().fetchModelById(TestModel.class, resultReceiver,
 
 ```
 
-#### WhereQueryBuilder
+#### ConditionQueryBuilder
 
-To make SQL **WHERE** statements build-able and reusable, ```WhereQueryBuilder``` was born. It only contains the part of the SQL where **WHERE** begins. 
+To make SQL **WHERE** statements build-able and reusable, ```ConditionQueryBuilder``` was born. It only pieces together conditional statements.
 
 ```java
   // Allows for the column name, the value of the column, also for a custom operator
   // To get the query, call ```getQuery()```
-  new WhereQueryBuilder<TestModel>(TestModel.class).param(columnName, value);
-
-  new WhereQueryBuilder<TestModel>(TestModel.class).param(columnName, ">", value);
-
+  ConditionQueryBuilder<TestModel> conditionQuery = new ConditionQueryBuilder<TestModel>(TestModel.class);
+  conditionQuery.condition(columnName, value);
+  conditionQuery.condition(columnName, ">", value);
+  conditionQuery.condition(Condition.column(columnName).is(value));
   
 ```
 
@@ -53,9 +53,9 @@ To make SQL **WHERE** statements build-able and reusable, ```WhereQueryBuilder``
 
 ```java
 
-  WhereQueryBuilder<TestModel> whereQuery = new WhereQueryBuilder<TestModel>(TestModel.class).param(columnName, ">", value);
+  ConditionQueryBuilder<TestModel> conditionQuery = new ConditionQueryBuilder<TestModel>(TestModel.class).condition(Condition.column(columnName).greaterThan(value));
 
-  TransactionManager.getInstance().fetchFromTable(whereQuery, new ResultReceiver<TestModel.class>() {
+  TransactionManager.getInstance().fetchFromTable(conditionQuery, new ResultReceiver<TestModel.class>() {
      @Override
     public void onResultReceived(List<TestModel> testModels) {
         // on the UI thread, do something here
@@ -85,7 +85,7 @@ For large saving operations that span hundreds of Models, the preferred method i
 
 ### Deletion
 
-Deletes batch models with the ```WhereQueryBuilder``` or a list of models. 
+Deletes batch models with the ```ConditionQueryBuilder``` or a list of models. 
 
 ### Custom Transactions
 
@@ -93,5 +93,6 @@ There are a few ways to perform custom transactions.
   1. Extending ```BaseTransaction``` will require you to run something in ```onExecute()```. 
   2. ```BaseResultTransaction``` adds a simple ```ResultReceiver``` that gets invoked when completed with the ```TransactionResult```. 
   3. ```ProcessModelTransaction``` takes in a model and enables you to define how to process each individual model in the ```DBTransactionQueue```.
+  4. ```QueryTransaction``` has you implement a ```ResultReceiver<Cursor>```, where you can use the cursor in whatever way you what.
 
 Next is ```TypeConverter``` in [Type Conversion](https://github.com/agrosner/DBFlow/wiki/Type-Conversion)
