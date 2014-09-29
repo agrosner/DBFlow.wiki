@@ -1,4 +1,4 @@
-These are special kinds of ```Model``` that allow for some ```ModelObserver``` to be notified when a model has changed.
+These are special kinds of ```Model``` that allow for some ```ModelObserver``` to be notified when a model has changed. The ```Mode``` corresponds to the method that was called: DEFAULT (save), DELETE, INSERT, & UPDATE.
 
 ### Example
 
@@ -27,7 +27,7 @@ public class TestModelObserver implements ModelObserver<TestNotifiableModel> {
     }
 
     @Override
-    public void onModelChanged(FlowManager flowManager, TestNotifiableModel modelChanged) {
+    public void onModelChanged(FlowManager flowManager, TestNotifiableModel modelChanged, Mode mode) {
         // be careful to call save() as this will cause an infinite loop if not handled appropriately
     }
 
