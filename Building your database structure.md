@@ -13,7 +13,7 @@ A few items to note:
   4. If you wish to have a any class "ignored" by the model class searcher, then use the ```@Ignore``` annotation.
 
 ```java
-
+@Ignore
 public class TestModel extends BaseModel {
 
     // All tables must have a least one primary key
