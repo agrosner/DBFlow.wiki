@@ -1,15 +1,16 @@
 ## Creating your Database model
 
-By default any class that implements the interface ```Model``` will be accounted for in the DB. Note that any model creation that occurs after the DB has been initialized has to go into [migrations](https://github.com/agrosner/DBFlow/wiki/Migrations). There is the ```BaseModel``` class that you can extend if you prefer not to have to implement ```Model``` methods every time.
+By default any class that implements the interface ```Model``` will be accounted for in the DB. Note: any changes to the DB after the DB has been initialized for version 1 has to go into [migrations](https://github.com/agrosner/DBFlow/wiki/Migrations). 
 
+The ```BaseModel``` class provides the default implementation for ```Model```. The philosophy behind using an interface instead of abstract class is to allow the developer greater flexibility in the model objects. Also this can eliminate the need for relying on a base class for your objects, and add database functionality to subclasses of already existing objects without needing to create a wrapper class. 
 
 ### Sample Model
 
 A few items to note:
-  1. All ```Model```s MUST HAVE A DEFAULT CONSTRUCTOR. We will load the data into the ```Model``` and use the default constructor.
-  2. Subclassing works as expected. As in it will gather all of the subclass fields and count those as rows in the current class's database. 
+  1. All ```Model``` **MUST HAVE A DEFAULT CONSTRUCTOR**. We will load the data into the ```Model``` and use the default constructor.
+  2. Subclassing works as one would expect: the library gathers all inherited fields annotated with ```@Column``` and count those as rows in the current class's database. _Note: If you request an option to turn this off, I may add that in a further release._ 
   3. Column names are defaulted to the field name, so if your fields change, specify a column name!
-  4. If you wish to have a base class "ignored" by the model class searcher, then use the ```@Ignore``` annotation.
+  4. If you wish to have a any class "ignored" by the model class searcher, then use the ```@Ignore``` annotation.
 
 ```java
 
@@ -27,7 +28,7 @@ public class TestModel extends BaseModel {
 
 ```
 
-### Model Views
+### Views
 
 ```ModelView``` are database view classes that operate similar to ```Model``` classes except they correspond to an Sqlite ```VIEW```. The fields must be identical to the fields in the model class depending on the ```WHERE``` clause.
 
@@ -39,25 +40,7 @@ These operate almost the same as models, except you cannot **INSERT**, **UPDATE*
 
 In order to support **one-to-many**, create a method to retrieve the list of ```Model``` objects from the DB.
 
-Following from our previous sample, here is our new class:
-
-```java
-
-public class TestManyModel extends BaseModel {
-
-    // All tables must have a least one primary key
-    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
-    private String name;
-
-    // This is the key from the other table we will use
-    @Column
-    private String testModelName;
-
-}
-
-``` 
-
-The preferred method of retrieval is through **lazy-instantiation**. Adding this to the original class: 
+Following from our previous sample, the preferred method of retrieval is through **lazy-instantiation**. Adding this to the original class: 
 
 ```java
 
@@ -112,4 +95,4 @@ public class TestModel extends BaseModel {
 
 ```
 
-Now that you understand how the structure of the database is created, we explain how to do much more complicated operations in [Database Management](https://github.com/agrosner/DBFlow/wiki/Database-Management).
+In order to do anything powerful with these model objects, we explain how to do much more complicated operations in [Database Management](https://github.com/agrosner/DBFlow/wiki/Database-Management).
