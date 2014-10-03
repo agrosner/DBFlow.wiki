@@ -35,16 +35,16 @@ TransactionManager.getInstance().fetchModelById(TestModel.class, resultReceiver,
 
 ```
 
-#### ConditionQueryBuilder
+### Conditions
 
-To make SQL **WHERE** statements build-able and reusable, ```ConditionQueryBuilder``` was born. It only pieces together conditional statements.
+To make SQL **WHERE** statements build-able and reusable, the ```ConditionQueryBuilder``` was born. It only pieces together ```Condition``` statements and converts the ```Model``` value into a database value for each ```Condition```. 
 
 ```java
   // Allows for the column name, the value of the column, also for a custom operator
   // To get the query, call ```getQuery()```
   ConditionQueryBuilder<TestModel> conditionQuery = new ConditionQueryBuilder<TestModel>(TestModel.class);
   conditionQuery.putCondition(columnName, value);
-  conditionQuery.putCondition(columnName, ">", value);
+  conditionQuery.putCondition(columnName, operator, value);
   conditionQuery.putConditions(Condition.column(columnName).is(value), 
                                Condition.column(someOtherName).lessThan(5)); //etc...
   
@@ -56,6 +56,7 @@ To make SQL **WHERE** statements build-able and reusable, ```ConditionQueryBuild
 
   ConditionQueryBuilder<TestModel> conditionQuery = new ConditionQueryBuilder<TestModel>(TestModel.class).condition(Condition.column(columnName).greaterThan(value));
 
+  // fetch all TestModels where columnName > value
   TransactionManager.getInstance().fetchFromTable(conditionQuery, new ResultReceiver<TestModel.class>() {
      @Override
     public void onResultReceived(List<TestModel> testModels) {
