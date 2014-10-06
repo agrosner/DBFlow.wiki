@@ -113,6 +113,19 @@ There are a few ways to perform custom transactions.
 
 ```java
 
+  FlowTableList<DeviceObject> list = new FlowTableList<DeviceObject>(DeviceObject.class);
+  list.setModificationReceiver(new ResultReceiver<List<ModelClass>>() {
+         @Override
+         public void onResultReceived(List<ModelClass> models) {
+                // called during any modification, will return any modified model here
+         }
+  });
+
+  DeviceObject nexus5 = new DeviceObject();
+  nexus5.setName("Nexus 5");
+
+  // saved to the DB in the future
+  list.add(nexus5);
 
 ```
 
