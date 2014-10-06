@@ -67,27 +67,33 @@ To make SQL **WHERE** statements build-able and reusable, the ```ConditionQueryB
   
 ```
 
-### Batch Saving + Updating Models
+### Batch Processing of ```Model```
 
-For large saving operations that span hundreds of Models, the preferred method is to save on the ``DBBatchSaveQueue``. This will run a batch ``DBTransaction`` once the queue is full (default is 50 models and can be changed) on all of the Models at one time. If you are saving smaller amounts of items, or need them to save right away, the best option is to use regular save operations. 
+For large operations that span hundreds of Models, the preferred method is to run it on the ``DBTransactionQueue``. This will queue up the operations on the same thread to mitigate synchronization locking and UI thread blocking.
+
+For massive saving operations, the preferred saving method is through the ``DBBatchSaveQueue```. This will run a batch ``DBTransaction`` once the queue is full (default is 50 models and can be changed) on all of the Models at one time. If you are saving smaller amounts of items, or need them to save right away, the best option is to use regular save transactions. 
+
+```ProcessModelInfo``` contains information about the request such as what models to act on, a listener for when we are done with them, and ```DBTransactionInfo```. This is solely to cut down on the method count in the ```TransactionManager```.
 
 #### Example
 
 ```java
+
+  ProcessModelInfo<SomeModel> processModelInfo = ProcessModelInfo<SomeModel>.withModels(models)
+                                                                            .result(resultReceiver)
+                                                                            .info(myInfo);
  
   TransactionManager.getInstance().saveOnSaveQueue(models);
 
   // or directly to the queue
-  TransactionManager.getInstance().save(DBTransactionInfo.createSave(), models, resultReceiver);
+  TransactionManager.getInstance().save(processModelInfo);
 
   // Updating only updates on the ``DBTransactionQueue``
-  TransactionManager.getInstance().update(DBTransactionInfo.createSave(), models, resultReceiver);
+  TransactionManager.getInstance().update(processModelInfo);
+
+  TransactionManager.getInstance().delete(processModelInfo);
 
 ``` 
-
-### Deletion
-
-Deletes batch models with the ```ConditionQueryBuilder``` or a list of models. 
 
 ### Custom Transactions
 
