@@ -37,14 +37,3 @@ Here is the implementation of ```LocationConverter``` included in this library:
   }
 
 ```
-
-To add one to the ```FlowManager```
-
-```java
-
-FlowManager.getInstance().putTypeConverterForClass(MyTypeConverter.class);
-
-// or for a different manager for different DB
-mManager.putTypeConverterForClass(MyTypeConverter.class);
-
-```
