@@ -23,11 +23,13 @@ In your ```Application``` class's ```onCreate()``` method, add this line:
 
 ```java
   // Initialize ONLY with application context as this is a strong reference!
+  FlowManager.setContext(context);
   // Define the DB configuration here. 
-  FlowManager.getInstance().initialize(context, myDBConfiguration);
+  FlowManager.getInstance().initialize(myDBConfiguration);
 
   // if you're using multiple flow managers, you will need to initialize them here too
-  mFlowManager.initialize(context, myDBConfiguration);
+  FlowManager.setMultitable(true);
+  mFlowManager.initialize(myDBConfiguration);
 
 ```
 
