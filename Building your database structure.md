@@ -69,30 +69,24 @@ public class TestModel extends BaseModel {
 
 ## One To One
 
-Use the ```ColumnType.FOREIGN_KEY``` to enable **one-to-one** relationships. By default the ```DefaultForeignKeyConverter``` will store the primary key of the ```Model``` as a comma separated list. If this is not what you want to do, you can create your own ```ForeignKeyConverter```:
+Use the ```ColumnType.FOREIGN_KEY``` to enable **one-to-one** relationships. For example:
 
 ```java
 
-  mFlowManager.getStructure().putForeignKeyConverterForClass(MyForeignKeyConverter.class);
+  @Column(type = @ColumnType(ColumnType.FOREIGN_KEY), 
+    references = {@ForeignKeyReference(columnName = "columnInTable", columnType = String.class, foreignColumnName = "columnInForeignKeyTable"), 
+                 @ForeignKeyReference(columnName = "column2InTable", columnType = String.class, foreignColumnName = "column2InForeignKeyTable")})
+  private SomeOtherTable object;
 
 ```
+
+Note that the number of ```@ForeignKeyReference``` must match the number of primary keys in the foreign table. 
+
+```@ForeignKeyReference``` describes three fields:
+  1. columnName: The name of the current table's column for this field
+  2. columnType: The type of the field (if it wasn't a foreign key object)
+  3. foreignColumnName: The name of the column in the foreign table
 
 In the original example, this field will load the foreign field up automatically when this model is loaded from the DB.
 
-```java
-
-public class TestModel extends BaseModel {
-
-    // All tables must have a least one primary key
-    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
-    private String name;
-
-    // By default the column name is the field name
-    @Column(@ColumnType(ColumnType.FOREIGN_KEY))
-    private TestListModel testListModel;
-
-}
-
-```
-
-In order to do anything powerful with these model objects, we explain how to do much more complicated operations in [Database Management](https://github.com/agrosner/DBFlow/wiki/Database-Management).
+In order to do bulk operations with these model objects, we explain how to do much more complicated operations in [Database Management](https://github.com/agrosner/DBFlow/wiki/Database-Management).
