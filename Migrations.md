@@ -43,11 +43,11 @@ Now we want to **add** a column to this table. We have two ways:
 
 ```java
 
-        FlowManager flowManager = FlowManager.getInstance();
+        FlowManager flowManager = FlowManager.getManagerForTable(TestModel1.class)();
 
         // Simple ALTER TABLE migration wraps the statements into a nice builder notation
         AlterTableMigration<TestModel> alterTableMigration =
-                new AlterTableMigration<TestModel>(flowManager, TestModel.class, 2)
+                new AlterTableMigration<TestModel>(TestModel.class, 2)
                 .addColumn(Long.class, "timestamp");
 
         // Add migration to the configuration
