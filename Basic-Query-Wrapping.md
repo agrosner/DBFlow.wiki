@@ -67,5 +67,3 @@ deviceWhere.transactList(new ResultReceiver<List<DeviceObject>>(){
                          });
 
 ```
-
-This is one way to query data from the DB. In the next section, [Database Management](https://github.com/agrosner/DBFlow/wiki/Database-Management), we describe the _preferred_ way to retrieve lists of data from the DB.
