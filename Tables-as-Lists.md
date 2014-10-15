@@ -56,6 +56,6 @@ flowTableList.add(model1);
 // Updates the item in the DB
 flowTableList.set(model1);
 
-// Deletes the item in the DB
+// Clears the whole table
 flowTableList.clear();
 ```
