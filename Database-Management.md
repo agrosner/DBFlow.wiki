@@ -102,31 +102,3 @@ There are a few ways to perform custom transactions.
   2. ```BaseResultTransaction``` adds a simple ```ResultReceiver``` that gets invoked when completed with the ```TransactionResult```. 
   3. ```ProcessModelTransaction``` takes in a model and enables you to define how to process each individual model in the ```DBTransactionQueue```.
   4. ```QueryTransaction``` has you implement a ```ResultReceiver<Cursor>```, where you can use the cursor in whatever way you what.
-
-## Database Lists
-
-```FlowCursorList``` is a class that wraps around a ```Cursor``` that is supplied by a set of ```Conditions``` on a table and provides some List-like callbacks. It is a non-modifiable collection of ```Model``` for a specific table that provides basic caching of data by row position. This is very useful in ```BaseAdapter``` or similar list-backed views.
-
-```FlowTableList``` is a List-like implementation that allows you to modify a table in a java ```List``` like manner. All modifications to this list are reflected on the table. If you wish to get a copy of the table list, call ```getCopy()```. 
-
-### Example
-
-```java
-
-  FlowTableList<DeviceObject> list = new FlowTableList<DeviceObject>(DeviceObject.class);
-  list.setModificationReceiver(new ResultReceiver<List<ModelClass>>() {
-         @Override
-         public void onResultReceived(List<ModelClass> models) {
-                // called during any modification, will return any modified model here
-         }
-  });
-
-  DeviceObject nexus5 = new DeviceObject();
-  nexus5.setName("Nexus 5");
-
-  // saved to the DB in the future
-  list.add(nexus5);
-
-```
-
-Next is ```TypeConverter``` in [Type Conversion](https://github.com/agrosner/DBFlow/wiki/Type-Conversion)
