@@ -52,8 +52,8 @@ if you wish to add/remove them dynamically add the ```@Ignore``` annotation and 
 
 ```java
 
-FlowManager.getInstance().getStructure().addModelObserverForClass(myModelObserver);
+FlowManager.addModelObserverForClass(myModelObserver);
 
-FlowManager.getInstance().getStructure().removeModelObserverForClass(myModelObserver);
+FlowManager.removeModelObserverForClass(myModelObserver);
 
 ```
