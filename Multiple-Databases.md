@@ -15,7 +15,7 @@ To enable multiple dbs we must:
   ....
 
   // always call before instantiating any of the managers!
-  FlowManager.setMultitable(true);
+  FlowManager.setMultipleDatabases(true);
 
   DBConfiguration.Builder configurationBuilder
                 = new DBConfiguration.Builder().databaseName("database1").databaseVersion(1)
