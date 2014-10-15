@@ -67,9 +67,9 @@ Now we want to **add** a column to this table. We have two ways:
 
 // UPDATE TestModel SET deviceType = "phablet" WHERE screenSize > 5.7 AND screenSize < 7;
 UpdateTableMigration<TestModel> updateTableMigration =
-                new UpdateTableMigration<TestModel>(flowManager, TestModel.class, 2)
-                .set("deviceType", "phablet").where(WhereParam.column("screenSize").greaterThan(5.7))
-                .where(WhereParam.column("screenSize").lessThan(7));
+                new UpdateTableMigration<TestModel>(TestModel.class, 2)
+                       .set(Condition.column("deviceType").is("phablet")).where(Condition.column("screenSize").greaterThan(5.7),
+                                                         Condition.column("screenSize").lessThan(7));
 
 
 ```
