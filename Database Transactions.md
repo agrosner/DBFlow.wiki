@@ -2,7 +2,7 @@
 
 ```TransactionManager``` is the main class that manages batch DB interactions. It is useful for retrieving, updating, saving, and deleting lists of items. It wraps around the _native_ builder notation for SQL statements and makes it dead simple to perform database **Transactions**.
 
-### Example
+#### Example
 
 Saving a list models. Instead of: 
 
@@ -32,6 +32,8 @@ We use:
 TransactionManager.getInstance().save(models);
 
 ```
+
+#### Table Transaction Manager
 
 Also exists ```TableTransactionManager``` which simply stores the ```Model``` class and removes the need for any ```Class<ModelClass>``` parameter.
 
