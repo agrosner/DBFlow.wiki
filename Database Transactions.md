@@ -158,7 +158,7 @@ There are a few ways to perform custom transactions.
   ```
   3. ```ProcessModelTransaction``` takes in a model and enables you to define how to process each individual model in the ```DBTransactionQueue```.
 
-  ``java
+  ```java
 
   public class CustomProcessModelTransaction<ModelClass extends Model> extends ProcessModelTransaction<ModelClass> {
 
