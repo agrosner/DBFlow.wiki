@@ -132,6 +132,46 @@ For massive saving operations, the preferred saving method is through the ```DBB
 
 There are a few ways to perform custom transactions.
   1. Extending ```BaseTransaction``` will require you to run something in ```onExecute()```. 
+
+  ```java
+
+    BaseTransaction<TestModel1> testModel1BaseTransaction = new BaseTransaction<TestModel1>() {
+      @Override
+      public TestModel1 onExecute() {
+      // do something and return an object
+        return testModel;
+      }
+    };
+
+  ```
   2. ```BaseResultTransaction``` adds a simple ```ResultReceiver``` that gets invoked when completed with the ```TransactionResult```. 
+
+  ```java
+   
+  BaseResultTransaction<TestModel1> baseResultTransaction = new BaseResultTransaction<TestModel1>(dbTransactionInfo, resultReceiver) {
+    @Override
+    public TestModel1 onExecute() {
+      return testmodel;
+    }
+  };
+
+  ```
   3. ```ProcessModelTransaction``` takes in a model and enables you to define how to process each individual model in the ```DBTransactionQueue```.
+
+  ``java
+
+  public class CustomProcessModelTransaction<ModelClass extends Model> extends ProcessModelTransaction<ModelClass> {
+
+    public CustomProcessModelTransaction(ProcessModelInfo<ModelClass> modelInfo) {
+        super(modelInfo);
+    }
+
+    @Override
+    public void processModel(ModelClass model) {
+        // process model class here!
+    }
+  }
+
+  ```
+
   4. ```QueryTransaction``` has you implement a ```ResultReceiver<Cursor>```, where you can use the cursor in whatever way you what.
