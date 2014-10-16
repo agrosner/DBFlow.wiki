@@ -29,7 +29,7 @@ We use:
 
 ```java
 
-TransactionManager.getInstance().save(models);
+TransactionManager.getInstance().save(ProcessModelInfo.withModels(models));
 
 ```
 
