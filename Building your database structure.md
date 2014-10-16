@@ -89,4 +89,4 @@ Note that the number of ```@ForeignKeyReference``` must match the number of prim
 
 In the original example, this field will load the foreign field up automatically when this model is loaded from the DB.
 
-In order to do bulk operations with these model objects, we explain how to do much more complicated operations in [Database Management](https://github.com/agrosner/DBFlow/wiki/Database-Management).
+In order to do bulk operations with these model objects, we explain how to do much more complicated operations in [Database Transactions](https://github.com/agrosner/DBFlow/wiki/Database-Transactions).
