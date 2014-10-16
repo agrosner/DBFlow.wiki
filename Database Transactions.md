@@ -61,7 +61,7 @@ The ```TransactionManager``` will do a lookup for the ```Model``` primary where 
 ```java
 
 // retrieve immediatelty
-TestModel testModel = TransactionManager.getInstance().selectModelById(TestModel.class, "name"); 
+TestModel testModel = Select.byId(TestModel.class, "name"); 
 
 // Fetching so we do not block UI
 TransactionManager.getInstance().fetchModelById(TestModel.class, resultReceiver, "name");
