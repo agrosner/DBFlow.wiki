@@ -49,6 +49,8 @@ Where<DeviceObject> deviceWhere = new Select().from(DeviceObject.class)
                              .and(Condition.column("carrier").is("T-MOBILE"))
                              .and(Condition.column("location").is(location);
 
+// or can use Select.all(DeviceObject.class, conditions);
+
 // perform this on current thread (not recommended)
 List<DeviceObject> devices = deviceWhere.queryList();
 
