@@ -25,7 +25,7 @@ Say we have the original example class:
 
 public class TestModel extends BaseModel {
 
-    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
+    @Column(columnType = Column.PRIMARY_KEY))
     private String name;
 
     @Column
