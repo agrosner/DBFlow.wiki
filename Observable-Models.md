@@ -22,7 +22,7 @@ Take this ```TestNotifiableModel```
 
 public class TestNotifiableModel extends BaseModel {
 
-    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
+    @Column(columnType = Column.PRIMARY_KEY)
     private String name;
 
 }
