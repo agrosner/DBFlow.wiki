@@ -1,4 +1,4 @@
-These are special kinds of ```Model``` that allow for some ```ModelObserver``` to be notified when a model has changed. The ```Mode``` corresponds to the method that was called: DEFAULT (save), DELETE, INSERT, & UPDATE.
+When we want to listen for changes to a ```Model```, the ```FlowContentObserver``` was born. It wraps around a standard ```ContentObserver``` by providing callbacks for model Uri events. You can create one observer and add as many ```ModelChangeListener``` as you need to respond to the model change events.
 
 
 ### Example
