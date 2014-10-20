@@ -17,7 +17,7 @@ A few items to note:
 public class TestModel extends BaseModel {
 
     // All tables must have a least one primary key
-    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
+    @Column(columnType = Column.PRIMARY_KEY)
     private String name;
 
     // By default the column name is the field name
@@ -47,7 +47,7 @@ Following from our previous sample, the preferred method of retrieval is through
 public class TestModel extends BaseModel {
 
     // All tables must have a least one primary key
-    @Column(@ColumnType(ColumnType.PRIMARY_KEY))
+    @Column(columnType = Column.PRIMARY_KEY)
     private String name;
 
     // By default the column name is the field name
@@ -73,7 +73,7 @@ Use the ```ColumnType.FOREIGN_KEY``` to enable **one-to-one** relationships. For
 
 ```java
 
-  @Column(type = @ColumnType(ColumnType.FOREIGN_KEY), 
+  @Column(columnType = Column.FOREIGN_KEY, 
     references = {@ForeignKeyReference(columnName = "columnInTable", columnType = String.class, foreignColumnName = "columnInForeignKeyTable"), 
                  @ForeignKeyReference(columnName = "column2InTable", columnType = String.class, foreignColumnName = "column2InForeignKeyTable")})
   private SomeOtherTable object;
