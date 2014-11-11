@@ -61,10 +61,10 @@ The ```TransactionManager``` will do a lookup for the ```Model``` primary where 
 ```java
 
 // retrieve immediatelty
-TestModel testModel = Select.byId(TestModel.class, "name"); 
+TestModel testModel = Select.byId(TestModel.class, TestModel$Table.NAME); 
 
 // Fetching so we do not block UI
-TransactionManager.getInstance().fetchModelById(TestModel.class, resultReceiver, "name");
+TransactionManager.getInstance().fetchModelById(TestModel.class, resultReceiver, TestModel$Table.NAME);
 
 ```
 
