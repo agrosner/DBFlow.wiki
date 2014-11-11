@@ -2,16 +2,20 @@
 
 Whenever you modify the DB schema you need to increment the DB version through the ``DBConfiguration``. Also you need to add a ```Migration``` to the configuration or define the migration via ```/assets/migrations/{versionName.sql}```. 
 
+## Migration Classes
+
 The base class, ```BaseMigration``` provides a very simple class to execute your migration:
 
 ```java
 
-Migration migration = new BaseMigration(correspondingDBVersion) {
-  @Override
-  public void migrate(SQLiteDatabase database) {
-    // execute a migration here!
-  }
-};
+@Migration(version = 2, databaseName = AppDatabase.NAME)
+public class Migration1 extends BaseMigration {
+
+    @Override
+    public void migrate(SQLiteDatabase database) {
+
+    }
+}
 
 ```
 
@@ -23,6 +27,7 @@ Say we have the original example class:
 
 ```java
 
+@Table
 public class TestModel extends BaseModel {
 
     @Column(columnType = Column.PRIMARY_KEY))
@@ -43,21 +48,15 @@ Now we want to **add** a column to this table. We have two ways:
 
 ```java
 
-        FlowManager flowManager = FlowManager.getManagerForTable(TestModel1.class)();
+@Migration(version = 2, databaseName = AppDatabase.NAME)
+public class Migration1 extends AlterTableMigration<TestModel> {
 
-        // Simple ALTER TABLE migration wraps the statements into a nice builder notation
-        AlterTableMigration<TestModel> alterTableMigration =
-                new AlterTableMigration<TestModel>(TestModel.class, 2)
-                .addColumn(Long.class, "timestamp");
-
-        // Add migration to the configuration
-        DBConfiguration configuration = new DBConfiguration.Builder()
-                .databaseName("test")
-                .databaseVersion(2)
-                .addMigrations(alterTableMigration)
-                .create();
-
-        flowManager.initialize(this, configuration);
+    @Override
+    public void onPreMigrate() {
+      // Simple ALTER TABLE migration wraps the statements into a nice builder notation
+      addColumn(Long.class, "timestamp");
+    }
+}
 
 ```
 
@@ -65,11 +64,18 @@ Now we want to **add** a column to this table. We have two ways:
 
 ```java
 
-// UPDATE TestModel SET deviceType = "phablet" WHERE screenSize > 5.7 AND screenSize < 7;
-UpdateTableMigration<TestModel> updateTableMigration =
-                new UpdateTableMigration<TestModel>(TestModel.class, 2)
-                       .set(Condition.column("deviceType").is("phablet")).where(Condition.column("screenSize").greaterThan(5.7),
-                                                         Condition.column("screenSize").lessThan(7));
+@Migration(version = 2, databaseName = AppDatabase.NAME)
+public class Migration1 extends UpdateTableMigration<TestModel> {
+
+    @Override
+    public void onPreMigrate() {
+      // UPDATE TestModel SET deviceType = "phablet" WHERE screenSize > 5.7 AND screenSize < 7;
+      set(Condition.column(TestModel$Table.DEVICETYPE)
+        .is("phablet"))
+        .where(Condition.column(TestModel$Table.SCREENSIZE).greaterThan(5.7),
+               Condition.column(TestModel$Table.SCREENSIZE).lessThan(7))
+    }
+}
 
 
 ```
