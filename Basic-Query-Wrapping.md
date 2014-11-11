@@ -1,4 +1,4 @@
-In SQL with Android, writing SQL can be _fun_, however we provide query wrapping to make it very, very easy.
+In SQL with Android, writing SQL can be _fun_, however I provide query wrapping to make it very, very easy.
 
 ### Example
 
@@ -38,16 +38,16 @@ We introduce something known as the ```Condition```. Conditions are simply piece
 
   columnName {operator} value
 
-The **columnName** matches the table's column name. The operator can be any Sqlite comparison such as "=", "<", ">", etc. The value is the ```Model``` value, and the ```WhereQueryBuilder``` converts the value into its proper database value for comparison! 
+The **columnName** matches the table's column name. The operator can be any Sqlite comparison such as "=", "<", ">", etc. The value is the ```Model``` value, and the ```WhereQueryBuilder``` converts the value into its proper database value for comparison! Use the ```[ModelClassName]$Table``` class for the column names!
 
 ```java
 Location location = new Location("");
 location.setLatitude(40.7127);
 location.setLongitude(74.0059);
 Where<DeviceObject> deviceWhere = new Select().from(DeviceObject.class)
-                             .where(Condition.column("name").is("Samsung-Galaxy S5"))
-                             .and(Condition.column("carrier").is("T-MOBILE"))
-                             .and(Condition.column("location").is(location);
+                             .where(Condition.column(DeviceObject$Table.NAME).is("Samsung-Galaxy S5"))
+                             .and(Condition.column(DeviceObject$Table.CARRIER).is("T-MOBILE"))
+                             .and(Condition.column(DeviceObject$Table.LOCATION).is(location);
 
 // or can use Select.all(DeviceObject.class, conditions);
 
