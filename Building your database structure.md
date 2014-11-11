@@ -1,6 +1,6 @@
 ## Creating your Database model
 
-By default any class that implements the interface ```Model``` will be accounted for in the DB. Note: any changes to the DB after the DB has been initialized for version 1 has to go into [migrations](https://github.com/agrosner/DBFlow/wiki/Migrations). 
+Add the ```@Table``` annotation and implement the ```Model``` class.
 
 The ```BaseModel``` class provides the default implementation for ```Model```. The philosophy behind using an interface instead of abstract class is to allow the developer greater flexibility in the model objects. Also this can eliminate the need for relying on a base class for your objects, and add database functionality to subclasses of already existing objects without needing to create a wrapper class. 
 
@@ -10,10 +10,9 @@ A few items to note:
   1. All ```Model``` **MUST HAVE A DEFAULT CONSTRUCTOR**. We will load the data into the ```Model``` and use the default constructor.
   2. Subclassing works as one would expect: the library gathers all inherited fields annotated with ```@Column``` and count those as rows in the current class's database. _Note: If you request an option to turn this off, I may add that in a further release._ 
   3. Column names are defaulted to the field name, so if your fields change, specify a column name!
-  4. If you wish to have a any class "ignored" by the model class searcher, then use the ```@Ignore``` annotation.
 
 ```java
-@Ignore
+@Table
 public class TestModel extends BaseModel {
 
     // All tables must have a least one primary key
@@ -44,6 +43,7 @@ Following from our previous sample, the preferred method of retrieval is through
 
 ```java
 
+@Table
 public class TestModel extends BaseModel {
 
     // All tables must have a least one primary key
@@ -59,7 +59,7 @@ public class TestModel extends BaseModel {
     public List<TestManyModel> getTestManyModels() {
        if(testManyModels == null) {
          testManyModels = Select.all(TestManyModels.class, 
-                          Condition.column("testModelName").is(name));
+                          Condition.column(TestManyModels$Table.TESTMODELNAME).is(name));
        }
        return testManyModels;
     }
@@ -88,5 +88,3 @@ Note that the number of ```@ForeignKeyReference``` must match the number of prim
   3. foreignColumnName: The name of the column in the foreign table
 
 In the original example, this field will load the foreign field up automatically when this model is loaded from the DB.
-
-In order to do bulk operations with these model objects, we explain how to do much more complicated operations in [Database Transactions](https://github.com/agrosner/DBFlow/wiki/Database-Transactions).
