@@ -10,10 +10,10 @@ Create a ```FlowContentObserver```
 FlowContentObserver observer = new FlowContentObserver();
 
 // registers for callbacks from the specified table
-observer.registerForContentChanges(MyTable.class);
+observer.registerForContentChanges(context, MyTable.class);
 
 // call this to release itself from content changes
-observer.unregisterForContentChanges();
+observer.unregisterForContentChanges(context);
 ```
 
 Take this ```TestNotifiableModel```
@@ -23,7 +23,7 @@ Take this ```TestNotifiableModel```
 public class TestNotifiableModel extends BaseModel {
 
     @Column(columnType = Column.PRIMARY_KEY)
-    private String name;
+    String name;
 
 }
 
