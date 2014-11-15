@@ -10,6 +10,8 @@ A few items to note:
   1. All ```Model``` **MUST HAVE A DEFAULT CONSTRUCTOR**. We will load the data into the ```Model``` and use the default constructor.
   2. Subclassing works as one would expect: the library gathers all inherited fields annotated with ```@Column``` and count those as rows in the current class's database. _Note: If you request an option to turn this off, I may add that in a further release._ 
   3. Column names are defaulted to the field name, so if your fields change, specify a column name!
+  4. All fields must be ```public``` or package private.
+  5. All model classes must be top-level and ```public``` or package private.
 
 ```java
 @Table
@@ -17,11 +19,11 @@ public class TestModel extends BaseModel {
 
     // All tables must have a least one primary key
     @Column(columnType = Column.PRIMARY_KEY)
-    private String name;
+    String name;
 
     // By default the column name is the field name
     @Column
-    private int randomNumber;
+    int randomNumber;
 
 }
 
@@ -31,7 +33,7 @@ public class TestModel extends BaseModel {
 
 ```ModelView``` are database view classes that operate similar to ```Model``` classes except they correspond to an Sqlite ```VIEW```. The fields must be identical to the fields in the model class depending on the ```WHERE``` clause.
 
-These operate almost the same as models, except you cannot **INSERT**, **UPDATE**, or **DELETE**. They are read-only in SQLite. ```BaseModelView``` implements ```Model``` so that it can be used in other instances on equal footing. However some methods are disabled and throw exceptions such as ```save()```, ```delete()```, and ```update()```, since they are not allowed on Views. 
+These operate almost the same as models, except you cannot **INSERT**, **UPDATE**, or **DELETE**. They are read-only in SQLite. ```BaseModelView``` implements ```Model``` so that it can be used in other instances on equal footing. However some methods are disabled and throw exceptions such as ```save()```, ```delete()```, and ```update()```, since they are not allowed on Views. Also they cannot have any kind of keys, primary or foreign.
 
 ## Relational DB
 
@@ -48,11 +50,11 @@ public class TestModel extends BaseModel {
 
     // All tables must have a least one primary key
     @Column(columnType = Column.PRIMARY_KEY)
-    private String name;
+    String name;
 
     // By default the column name is the field name
     @Column
-    private int randomNumber;
+    int randomNumber;
 
     private List<TestManyModel> testManyModels;
 
@@ -76,7 +78,7 @@ Use the ```ColumnType.FOREIGN_KEY``` to enable **one-to-one** relationships. For
   @Column(columnType = Column.FOREIGN_KEY, 
     references = {@ForeignKeyReference(columnName = "columnInTable", columnType = String.class, foreignColumnName = "columnInForeignKeyTable"), 
                  @ForeignKeyReference(columnName = "column2InTable", columnType = String.class, foreignColumnName = "column2InForeignKeyTable")})
-  private SomeOtherTable object;
+  SomeOtherTable object;
 
 ```
 
