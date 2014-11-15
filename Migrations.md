@@ -31,10 +31,10 @@ Say we have the original example class:
 public class TestModel extends BaseModel {
 
     @Column(columnType = Column.PRIMARY_KEY))
-    private String name;
+    String name;
 
     @Column
-    private int randomNumber;
+    int randomNumber;
 }
 
 ```
