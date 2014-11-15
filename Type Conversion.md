@@ -6,16 +6,8 @@ Here is the implementation of ```LocationConverter``` included in this library:
 
   // First type param is the type that goes into the database
   // Second type param is the type that the model contains for that field.
+  @com.grosner.dbflow.annotation.TypeConverter
   public class LocationConverter implements TypeConverter<String,Location> {
-    @Override
-    public Class<String> getDatabaseType() {
-        return String.class;
-    }
-
-    @Override
-    public Class<Location> getModelType() {
-        return Location.class;
-    }
 
     @Override
     public String getDBValue(Location model) {
