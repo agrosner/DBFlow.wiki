@@ -1,4 +1,4 @@
-Type converters enable fields within a ```Model``` that are not necessarily database-typed. They convert the value of the field into a database type in the way that you can define. They also define the way that when a ```Model``` is loaded, we recreate the field using the converter. ```FlowManager``` will automatically search for these classes and add them if they exist in a path from the ```ModelPathManager```.
+Type converters enable fields within a ```Model``` that are not necessarily database-typed. They convert the value of the field into a database type in the way that you can define. They also define the way that when a ```Model``` is loaded, we recreate the field using the converter.
 
 Here is the implementation of ```LocationConverter```, converting Locations into Strings:
 
