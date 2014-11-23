@@ -1,4 +1,4 @@
-Model Containers (```ModelContainer```) are **mirrors** to actual ```Model``` classes. Instead of parsing the data from a map, JSON object, or other form of data, converting the data into a ```Model``` and then saving it using reflection, we _directly_ save it to the database using a ```Model``` blueprint. This eliminates a layer of processing and is much more efficient.
+Model Containers (```ModelContainer```) are **mirrors** to actual ```Model``` classes. Instead of parsing the data from a map, JSON object, or other form of data, converting the data into a ```Model``` and then saving it, we _directly_ save it to the database using a ```Model``` blueprint. This eliminates a layer of processing and is much more efficient.
 
 Please note that they come with these restrictions:
   1. They must reference an existing ```Model``` table from the same database that you define. 
