@@ -39,13 +39,13 @@ Also exists ```TableTransactionManager``` which simply stores the ```Model``` cl
 
 ### Retrieving Models from the database
 
-There are two concepts to learn about retrieval: **fetching** vs. **selecting**. _Fetching_ performs the _select_ on the ``DBTransactionQueue``, and when it completes the ```ResultReceiver``` will be called on the UI thread. A _select_ will be done on the current thread. While this is OK for simple database interactions, it's much better to perform these operations on the ``DBTransactionQueue`` so that other operations do not cause a "lock" of the main thread. 
+There are two concepts to learn about retrieval: **fetching** vs. **selecting**. _Fetching_ performs the _select_ on the ``DBTransactionQueue``, and when it completes the ```TransactionListener``` will be called on the UI thread. A _select_ will be done on the current thread. While this is OK for simple database interactions, it's much better to perform these operations on the ``DBTransactionQueue`` so that other operations do not cause a "lock" of the main thread. 
 
 ```java
  
   // Just get all items from the table
   // You can even use Select and Where statements instead
-  TransactionManager.getInstance().fetchAllFromTable(TestModel.class, new ResultReceiver<TestModel.class>() {
+  TransactionManager.getInstance().fetchAllFromTable(TestModel.class, new TransactionListenerAdapter<TestModel.class>() {
      @Override
     public void onResultReceived(List<TestModel> testModels) {
         // on the UI thread, do something here
@@ -64,7 +64,7 @@ The ```TransactionManager``` will do a lookup for the ```Model``` primary where 
 TestModel testModel = Select.byId(TestModel.class, TestModel$Table.NAME); 
 
 // Fetching so we do not block UI
-TransactionManager.getInstance().fetchModelById(TestModel.class, resultReceiver, TestModel$Table.NAME);
+TransactionManager.getInstance().fetchModelById(TestModel.class, transactionListener, TestModel$Table.NAME);
 
 ```
 
@@ -90,7 +90,7 @@ To make SQL **WHERE** statements build-able and reusable, the ```ConditionQueryB
   ConditionQueryBuilder<TestModel> conditionQuery = new ConditionQueryBuilder<TestModel>(TestModel.class).condition(Condition.column(columnName).greaterThan(value));
 
   // fetch all TestModels where columnName > value
-  TransactionManager.getInstance().fetchFromTable(conditionQuery, new ResultReceiver<TestModel.class>() {
+  TransactionManager.getInstance().fetchFromTable(conditionQuery, new TransactionListenerAdapter<TestModel.class>() {
      @Override
     public void onResultReceived(List<TestModel> testModels) {
         // on the UI thread, do something here
@@ -144,11 +144,11 @@ There are a few ways to perform custom transactions.
     };
 
   ```
-  2. ```BaseResultTransaction``` adds a simple ```ResultReceiver``` that gets invoked when completed with the ```TransactionResult```. 
+  2. ```BaseResultTransaction``` adds a simple ```TransactionListener``` that enables you to listen for transaction updates.
 
   ```java
    
-  BaseResultTransaction<TestModel1> baseResultTransaction = new BaseResultTransaction<TestModel1>(dbTransactionInfo, resultReceiver) {
+  BaseResultTransaction<TestModel1> baseResultTransaction = new BaseResultTransaction<TestModel1>(dbTransactionInfo, transactionListener) {
     @Override
     public TestModel1 onExecute() {
       return testmodel;
@@ -174,4 +174,4 @@ There are a few ways to perform custom transactions.
 
   ```
 
-  4. ```QueryTransaction``` has you implement a ```ResultReceiver<Cursor>```, where you can use the cursor in whatever way you what.
+  4. ```QueryTransaction``` has you use a ```Queriable``` to retrieve a cursor in whatever way you what.
