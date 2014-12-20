@@ -4,7 +4,7 @@ Please note that they come with these restrictions:
   1. They must reference an existing ```Model``` table from the same database that you define. 
   2. You cannot ```SELECT``` from any ```ModelContainer``` class is it does not exist as a table. It implements ```Model``` as a convenience method to enable it to operate like a ```Model```.
   3. Make sure to reference the correct table as it will not know that it's the wrong table
-  4. This is **NOT** a fully featured JSON/Map/Object parser inside an ORM database library. The ```Model``` class it references must have the same column name as the JSON keys that come in. 
+  4. This is **NOT** a fully featured JSON/Map/Object parser inside an ORM database library. The column can have a ```@ContainerKey``` to specify a different key name from the ```ModelContainer``` than the column name.
 
 Interesting features:
   1. Can be Foreign key fields
