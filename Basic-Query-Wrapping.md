@@ -61,7 +61,7 @@ The **recommended** way is to do any kind of large query in the BG:
 ```java
 
 // To do it in the background (to not block UI thread)
-deviceWhere.transactList(new ResultReceiver<List<DeviceObject>>(){
+deviceWhere.transactList(new TransactionListenerAdapter<List<DeviceObject>>(){
                              @Override
                              public void onResultReceived(List<DeviceObject> devices){
                                // called on the UI thread, do something with the results
