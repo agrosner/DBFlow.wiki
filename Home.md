@@ -2,7 +2,7 @@
 
 This section will contain changes from other releases on the xx.xx version. For example if the library is at version 2.1.5, then all versions earlier than 2.1 will be shown here.
 
-### 1.0.xx
+### 1.1.xx
 
 #### 1.1.7
   1. ```ConditionQueryBuilder``` no longer maps ```columnName``` to a ```Condition``` since if we wanted to do ```OR``` operation on the same column multiple times, it would only take the last condition since it was a ```Map``` of columnNames.
@@ -43,6 +43,8 @@ This section will contain changes from other releases on the xx.xx version. For 
 #### 1.1.1
 
 Fixed an issue where ```TypeConverter``` for boolean values would incorrectly try to cast in ```bindLong``` to ```Boolean```
+
+### 1.0.xx
 
 #### 1.0.3
 
