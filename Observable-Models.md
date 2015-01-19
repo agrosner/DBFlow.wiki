@@ -29,7 +29,7 @@ public class TestNotifiableModel extends BaseModel {
 
 ```
 
-And take this ```TestModelObserver```
+And take this ```ModelChangeListener```
 
 ```java
 
