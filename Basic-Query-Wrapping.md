@@ -38,7 +38,7 @@ We introduce something known as the ```Condition```. Conditions are simply piece
 
   columnName {operator} value
 
-The **columnName** matches the table's column name. The operator can be any Sqlite comparison such as "=", "<", ">", etc. The value is the ```Model``` value, and the ```WhereQueryBuilder``` converts the value into its proper database value for comparison! Use the ```[ModelClassName]$Table``` class for the column names!
+The **columnName** matches the table's column name. The operator can be any Sqlite comparison such as "=", "<", ">", etc. The value is the ```Model``` value, and the ```ConditionQueryBuilder``` converts the value into its proper database value for comparison! Use the ```$Table``` class for the column names!
 
 ```java
 Location location = new Location("");
