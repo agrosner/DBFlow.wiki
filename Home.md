@@ -4,6 +4,14 @@ This section will contain changes from other releases on the xx.xx version. For 
 
 ### 1.1.xx
 
+#### 1.2.0
+
+  1. Added SQLite Triggers!
+  2. Added the ```IN``` and ```NOT IN``` operators to ```Condition```
+  3. Fixes an issue where a ```FlowCursorList``` was A. not caching models and B. not handling ```ModelView``` properly, thanks [Cain](https://github.com/wongcain).
+  4. Added ```ForeignKeyAction``` which specify the action to take when updates and deletes occur to the foreign key. Thanks [Michal](https://github.com/mozarcik)
+  5. Added the ```Insert``` statement wrapper! Particularily useful for ```Trigger```
+
 #### 1.1.7
   1. ```ConditionQueryBuilder``` no longer maps ```columnName``` to a ```Condition``` since if we wanted to do ```OR``` operation on the same column multiple times, it would only take the last condition since it was a ```Map``` of columnNames.
   2. Added ```Condition.Operation``` constant class for operation and SQL method constants
