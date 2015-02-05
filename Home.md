@@ -2,7 +2,25 @@
 
 This section will contain changes from other releases on the xx.xx version. For example if the library is at version 2.1.5, then all versions earlier than 2.1 will be shown here.
 
-### 1.1.xx
+### 1.3.xx
+
+Legacy changelog:
+
+### 1.3.1
+  1. Fixes issue where ```$ContainerAdapter``` generated the incorrect ```updateAutoIncrement()``` method.
+  2. Also updated ```ModelContainerUtils``` to utilize the more efficient usage of ```save()```, ```insert()```, and ```update()``` just like ```Model``` already do.
+
+### 1.3.0
+
+  1. Adds in ```ConflictAction``` you can specify for a ```@Table``` insert and update methods. This will not work on earlier than FROYO (API 8) for update statements.
+  2. Added ```InsertTransaction``` and ```InsertModelTransaction``` that handle insert queries with the ```TransactionManager```
+  3. Now ```BaseModel``` will directly call ```UPDATE``` and ```INSERT``` methods in the ```update()``` and ```insert()``` instead of using ```save()``` when calling those methods directly for a small performance gain.
+  4. Added checking and attempts. Thanks [wongcain](https://github.com/wongcain)
+  5. Now supports ```ForeignKeyContainer``` which when placed in a field of a ```Model```, will hold onto the foreign key cursor data and provide an on-demand lazy loading of foreign key objects by calling ```toModel()```.
+  6. Added support for ```LoadFromCursorListener```, ```SQLiteStatementListener```, and ```ContentValuesListener``` within a model to implement to perform some custom action during use of those methods.
+  7. Added a ```saveForeignKeyModel()``` option in ```Column``` to disable ```save()``` on a contained foreign key ```Model``` or ```ModelContainer``` from within its associated Adapter class. Thanks [davidschreiber](https://github.com/davidschreiber)
+
+### 1.2.x
 
 #### 1.2.0
 
@@ -11,6 +29,8 @@ This section will contain changes from other releases on the xx.xx version. For 
   3. Fixes an issue where a ```FlowCursorList``` was A. not caching models and B. not handling ```ModelView``` properly, thanks [Cain](https://github.com/wongcain).
   4. Added ```ForeignKeyAction``` which specify the action to take when updates and deletes occur to the foreign key. Thanks [Michal](https://github.com/mozarcik)
   5. Added the ```Insert``` statement wrapper! Particularily useful for ```Trigger```
+
+### 1.1.x
 
 #### 1.1.7
   1. ```ConditionQueryBuilder``` no longer maps ```columnName``` to a ```Condition``` since if we wanted to do ```OR``` operation on the same column multiple times, it would only take the last condition since it was a ```Map``` of columnNames.
