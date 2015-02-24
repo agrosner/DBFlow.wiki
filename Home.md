@@ -2,6 +2,31 @@
 
 This section will contain changes from other releases on the xx.xx version. For example if the library is at version 2.1.5, then all versions earlier than 2.1 will be shown here.
 
+### 1.5.x
+
+#### 1.5.3
+1. Fixes issue where using ```ProcessModelInfo``` with a ```ModelContainer``` caused the database table lookup to happen on the ```ModelContainer``` class and not the Model it points to.
+2. Updated code comments and moved most ```Where``` parameters in ```TransactionManager```, ```TableTransactionManager``` and other places where ```SelectListTransaction``` or ```SelectSingleModelTransaction``` were used. Backwards compatability still applies. 
+
+#### 1.5.2
+1. Fixes issue where ```TypeConverter``` crashed when null field value was passed. Now it will return null for both methods when data is null
+
+#### 1.5.1
+
+1. Adds ```Index``` support and ```IndexMigration``` support!! Fixes #63 
+2. Fixes #76 ```FlowCursorList``` where ```Handler``` was not using main looper 
+3. fixes #72  ```FlowTableList``` where ```LruCache``` does not allow cache size of 0, causing crash. Also now the count can be determined by overriding ```getCacheSize()```
+4. Fixes #71 where ```Migration``` documentation was not fully clear.
+5. Added ```Index``` documentation
+
+#### 1.5.0
+
+1. now we quote columns and table creations to support SQLite Keyword named columns and table names from [here](https://www.sqlite.org/lang_keywords.html) thanks @mozarcik 
+2. Can extend ```BaseCacheableModel``` to create an in memory cache for ```Model``` for instant retrieval for any query to the DB if it exists in the cache.
+3. Can create your own ```ModelCache```, however this library comes with ```ModelLruCache``` and ```SparseArrayBasedCache```!
+4. Can define a custom cache for ```FlowTableList``` and ```FlowCursorList```
+5. Added README support for Model caching
+
 ### 1.4.x
 
 #### 1.4.5
