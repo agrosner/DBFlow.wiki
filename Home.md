@@ -2,6 +2,31 @@
 
 This section will contain changes from other releases on the xx.xx version. For example if the library is at version 2.1.5, then all versions earlier than 2.1 will be shown here.
 
+### 1.6.x
+#### 1.6.2
+
+Fixes a ```StackOverflowError``` when using ```BaseCacheableModel```
+
+#### 1.6.1
+
+1. #106 Empty model list will cause a crash in ProcessModelInfo
+2. #101 Fixes issue where removeAll(Collection) crashes in certain scenarios where the list is a subclass with generic parameters. Now
+will explicitly fail with ClassCastException if of wrong type.
+3. #86 Now can force notifying content observer changes across different processes
+
+#### 1.6.0
+
+1. Adds annotation processing for creating ```ContentProvider``` access classes
+2. Generates ContentProviders for you
+3. Decent amount of features including connecting ```Model``` classes to a ContentProvider so you don't need to write ```ContentValues```.
+4. Based on [schematic](https://github.com/SimonVT/schematic)
+5. Adds and condenses some adapter code generation as well as adds support for methods needed for them.
+6. Fixes all tests so they can run successfully without clearing data.
+7. Added usage docs for this new major feature!
+8. #95 where a ```JSONObject.NULL``` was not recognized as a proper ```null```.
+9. Added support for non-autoincrementing primary keys as model cache key. Allows for single ```int``` or ```long``` ```PRIMARY_KEY``` field to be a caching id. 
+10. Fixes an issue where a method in ```count()``` for non-SELECT statements was called in pre-honeycomb devices anyways. Now it uses a raw query statement for compatibility.
+
 ### 1.5.x
 
 #### 1.5.3
