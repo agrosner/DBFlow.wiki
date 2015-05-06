@@ -2,6 +2,18 @@
 
 This section will contain changes from other releases on the xx.xx version. For example if the library is at version 2.1.5, then all versions earlier than 2.1 will be shown here.
 
+## 1.x
+
+### 1.8.x
+
+#### 1.8.1
+1. Fixes `Cursor` synchronization bug where its used and modified in different threads, leading stale cursor to be used and subsequent crashes in `FlowTableList` and `FlowCursorList`
+
+#### 1.8.0
+1. Fixes bug where foreign key reference table is not quoted
+2. Added validation to prevent specifying `name()` for a `Column.FOREIGN_KEY`
+3. Added a `$ViewTable` static constant fields for `ModelView` so incase the view column is different from model for easy reference.
+
 ### 1.6.x
 #### 1.6.2
 
